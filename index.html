@@ -130,11 +130,11 @@
         }
     </style>
 </head>
-<body class="font-sans-ui min-h-screen flex flex-col relative selection:bg-purple-200 selection:text-purple-900">
+<body class="gift-mode font-sans-ui min-h-screen flex flex-col relative selection:bg-purple-200 selection:text-purple-900">
 
     <div id="hearts-container" aria-hidden="true"></div>
 
-    <nav id="toolbar" class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-purple-100 shadow-sm px-4 py-3 transition-all">
+    <nav id="toolbar" class="hidden sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-purple-100 shadow-sm px-4 py-3 transition-all">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
                 <span class="text-rose-500 text-xl">&#10084;&#65039;</span>
@@ -225,7 +225,7 @@
 
     <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handleFileUpload(event)">
 
-    <!-- MODAL DE ZOOM CON NAVEGACIÃ“N Y MISMO FONDO LILA -->
+    <!-- MODAL DE ZOOM CON NAVEGACIÓN Y MISMO FONDO LILA -->
     <div id="zoom-modal" class="hidden fixed inset-0 z-50 lilac-bg modal-backdrop flex flex-col items-center justify-center p-4" onclick="closeZoomModal(event)">
         <div class="absolute top-4 right-4 z-30 flex items-center gap-2" onclick="event.stopPropagation()">
             <button onclick="changeZoom(-0.5)" class="bg-white/90 hover:bg-white text-stone-800 w-9 h-9 rounded-full shadow-lg font-bold text-lg flex items-center justify-center border border-purple-100" title="Alejar">-</button>
@@ -320,7 +320,7 @@
     <div id="toast" class="hidden fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 bg-stone-800 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm shadow-lg transition-opacity"></div>
 
     <script>
-        let isEditMode = true;
+        let isEditMode = false;
         let currentIndex = 0;
         let currentEditingIndex = null;
         let qrInstance = null;
